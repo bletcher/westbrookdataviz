@@ -3,7 +3,7 @@
  * Edit URLs and site settings here
  */
 
-export const config = {
+export default {
   // Site metadata
   site: {
     name: "WestBrook DataViz",

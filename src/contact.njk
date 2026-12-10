@@ -1,21 +1,7 @@
 ---
-toc: false
-style: data/custom.css
+layout: layout.njk
+permalink: contact.html
 ---
-
-```js
-import { createHeader } from "./components/header.js";
-import { createFooter } from "./components/footer.js";
-import { FileAttachment } from "npm:@observablehq/stdlib";
-import { html } from "htl";
-
-const CV_FILE = FileAttachment("data/CVLetcher.pdf");
-const cvUrl = await CV_FILE.url();
-```
-
-<div class="header-container">
-  ${createHeader()}
-</div>
 <main id="main" tabindex="-1" class="contact-container">
   <div class="contact-content">
     <div class="contact-info">
@@ -33,7 +19,7 @@ const cvUrl = await CV_FILE.url();
         <div class="contact-item">
           <h3>Experience</h3>
           <div class="social-links">
-            ${html`<a href=${cvUrl} target="_blank" rel="noopener noreferrer">Open my CV</a>`}
+            <a href="{{ "data/CVLetcher.pdf" | asset }}" target="_blank" rel="noopener noreferrer">Open my CV</a>
             <a href="https://scholar.google.com/citations?user=fwgbROwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google scholar</a>
           </div>
         </div>
@@ -48,7 +34,3 @@ const cvUrl = await CV_FILE.url();
     </div>
   </div>
 </main>
-<div class="footer-container">
-  <hr>
-  ${createFooter()}
-</div>

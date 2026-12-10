@@ -1,0 +1,48 @@
+{%- set canonical = config.site.url + page.url -%}
+{%- set ogImage = config.site.url + "/og-image.png" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ config.site.name }}</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{ "data/custom.css" | asset }}">
+<script type="module" src="{{ "js/site.js" | asset }}"></script>
+<meta name="description" content="{{ config.site.description }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | asset }}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#3a6a91">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.site.name }}">
+<meta property="og:title" content="{{ config.site.name }}">
+<meta property="og:description" content="{{ config.site.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ config.site.name }}">
+<meta name="twitter:description" content="{{ config.site.description }}">
+<meta name="twitter:image" content="{{ ogImage }}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ config.analytics.googleAnalyticsId }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('set', { 'app_name': 'westbrookdataviz' });
+  gtag('config', '{{ config.analytics.googleAnalyticsId }}');
+</script>
+</head>
+<body>
+<div class="page">
+{% include "header.njk" %}
+{{ content | safe }}
+{% include "footer.njk" %}
+</div>
+</body>
+</html>

@@ -3,7 +3,8 @@
  * Modular CSS architecture
  */
 
-/* Base variables and theme imports */
+/* Variables and base element styles */
+@import url("css/base.css");
 @import url("css/variables.css");
 
 /* Layout */

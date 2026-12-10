@@ -1,0 +1,47 @@
+---
+layout: layout.njk
+permalink: index.html
+---
+{% from "card.njk" import card %}
+<main id="main" tabindex="-1" style="width: 100%">
+  <!-- Hero: masthead and the featured project share the first screen.
+       Filters sit last in source order so they stay next to the grid on mobile. -->
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="home-hero-type">
+        <h1 class="hero-title">
+          WestBrook DataViz
+        </h1>
+        <p class="hero-desc">
+          Making <span class="highlight">Data</span> Make Sense
+        </p>
+      </div>
+      {{ card(cases.featured, true, true) }}
+      <div class="filter-section">
+        <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+          <button class="filter-button active" data-filter="all" aria-pressed="true" aria-label="Show all projects">All</button>
+          {%- for key, label in config.categories %}
+          <button class="filter-button" data-filter="{{ key }}" aria-pressed="false" aria-label="Show {{ label }} projects">{{ label }}</button>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Projects Section -->
+  <div class="cases-container">
+    <div class="cases-grid">
+      {#- The first row is above the fold, so its images load eagerly. #}
+      {%- for item in cases.grid %}
+      {{ card(item, false, loop.index <= 3) }}
+      {%- endfor %}
+    </div>
+  </div>
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2 class="cta-title">Want to bring your data to life?</h2>
+    <a href="contact.html" class="cta-btn">
+      Get in Touch
+      <span>→</span>
+    </a>
+  </section>
+</main>

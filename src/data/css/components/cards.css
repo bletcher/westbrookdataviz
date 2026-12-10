@@ -22,12 +22,9 @@
   transform: scale(1.02);
 }
 
-.case-card[style*="display: none"] {
-  position: absolute;
-  visibility: hidden;
-  pointer-events: none;
-  opacity: 0;
-  grid-area: none;
+/* Filtered out. Needed because .case-card's own display beats [hidden]. */
+.case-card[hidden] {
+  display: none;
 }
 
 .case-card-inner {
@@ -113,8 +110,8 @@
   pointer-events: none;
 }
 
-/* Loading skeleton animation */
-.case-image-wrapper::before {
+/* Loading skeleton animation. Only with JavaScript, which is what removes it. */
+.js .case-image-wrapper::before {
   content: '';
   position: absolute;
   top: 0;
@@ -135,7 +132,7 @@
   pointer-events: none;
 }
 
-.case-image-wrapper.loaded::before {
+.js .case-image-wrapper.loaded::before {
   opacity: 0;
 }
 

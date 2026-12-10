@@ -5,28 +5,19 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "clean": "rimraf src/.observablehq/cache",
     "assets": "node scripts/generate-assets.mjs",
-    "build": "observable build",
-    "postbuild": "node scripts/copy-static.mjs",
+    "build": "eleventy",
     "deploy": "powershell -File deploy.ps1",
     "analytics": "node scripts/analytics.mjs",
-    "dev": "observable preview",
-    "invalidate-cache": "powershell -File invalidate.ps1",
-    "observable": "observable"
-  },
-  "dependencies": {
-    "@observablehq/framework": "1.13.4"
+    "dev": "eleventy --serve",
+    "invalidate-cache": "powershell -File invalidate.ps1"
   },
   "devDependencies": {
-    "@google-analytics/data": "^6.1.0",
-    "rimraf": "^5.0.5",
+    "@11ty/eleventy": "^3.1.8",
+    "@google-analytics/data": "^7.4.0",
     "sharp": "^0.35.6"
   },
   "engines": {
     "node": ">=22"
-  },
-  "overrides": {
-    "esbuild@^0.27.3": "^0.28.2"
   }
 }
