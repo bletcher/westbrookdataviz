@@ -33,6 +33,10 @@
   --background-color: var(--bg);
   --card-background: #ffffff;
 
+  /* Project cards are pastel in both modes, so their text stays dark. Not
+     --black, which turns light in dark mode. */
+  --card-text: #1a1a1a;
+
   /* Typography */
   --font-primary: 'Outfit', system-ui, -apple-system, sans-serif;
 

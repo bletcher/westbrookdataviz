@@ -148,10 +148,8 @@
 .case-content {
   padding: 0;
   padding-bottom: 1.5rem;
-  color: var(--black);
+  color: var(--card-text);
 }
-
-/* All cards use dark text with pastel backgrounds */
 
 .project-number {
   font-size: 0.8rem;
@@ -180,7 +178,7 @@
   margin-bottom: 1rem;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--black);
+  color: var(--card-text);
 }
 
 .case-desc {
