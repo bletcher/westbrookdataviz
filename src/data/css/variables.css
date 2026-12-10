@@ -37,6 +37,10 @@
      --black, which turns light in dark mode. */
   --card-text: #1a1a1a;
 
+  /* Card descriptions and the "Newest" label. Below 0.78 this drops under 4.5:1
+     on the darkest card colours. */
+  --card-text-muted: rgba(26, 26, 26, 0.8);
+
   /* Typography */
   --font-primary: 'Outfit', system-ui, -apple-system, sans-serif;
 
