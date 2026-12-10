@@ -1,6 +1,6 @@
 # WestBrook DataViz
 
-Interactive data visualization portfolio built with Observable Framework.
+Interactive data visualization portfolio built with [Eleventy](https://www.11ty.dev/).
 
 **Live Site:** [westbrookdataviz.org](https://westbrookdataviz.org)
 
@@ -14,13 +14,19 @@ are deployed separately into their own subdirectories of the same S3 bucket
 ```
 westbrookdataviz/
 ├── src/
-│   ├── components/
-│   │   ├── cases.js          # Case cards, filtering, filter buttons (from config)
+│   ├── _data/
 │   │   ├── config.js         # Centralized configuration (URLs, social, categories)
-│   │   ├── header.js         # Header with mobile navigation + skip link
-│   │   └── footer.js         # Footer (social links from config)
+│   │   └── cases.js          # The projects on the home page
+│   ├── _includes/
+│   │   ├── layout.njk        # Page shell: SEO/OG meta, fonts, analytics
+│   │   ├── header.njk        # Navigation + skip link
+│   │   ├── footer.njk        # Footer (social links from config)
+│   │   └── card.njk          # Project card
+│   ├── js/
+│   │   └── site.js           # Filtering, image loading states, click tracking
 │   ├── data/
 │   │   ├── css/
+│   │   │   ├── base.css            # Base element styles
 │   │   │   ├── variables.css       # CSS custom properties + dark mode
 │   │   │   ├── layout.css          # Grid, containers, skip link
 │   │   │   ├── responsive.css      # Media queries
@@ -34,22 +40,22 @@ westbrookdataviz/
 │   │   ├── custom.css        # Main CSS (imports all modules)
 │   │   └── *.webp / *.jpg    # Card images and assets
 │   ├── favicon.svg           # Hand-authored brand favicon (source of truth)
-│   ├── index.md              # Home page
-│   ├── about.md              # About page
-│   ├── contact.md            # Contact page
-│   └── 404.md                # Custom 404 page
-├── static/                   # Files copied verbatim to the dist/ root (postbuild)
+│   ├── index.njk             # Home page
+│   ├── about.njk             # About page
+│   ├── contact.njk           # Contact page
+│   └── 404.njk               # Custom 404 page
+├── static/                   # Files copied verbatim to the dist/ root
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   ├── og-image.png          # Social share card (generated)
 │   └── apple-touch-icon.png  # iOS icon (generated)
 ├── scripts/
-│   ├── generate-assets.mjs   # Builds og-image.png + apple-touch-icon.png from favicon.svg
-│   └── copy-static.mjs       # Copies static/ → dist/ after build (postbuild)
+│   ├── analytics.mjs         # Prints Google Analytics reports
+│   └── generate-assets.mjs   # Builds og-image.png + apple-touch-icon.png from favicon.svg
 ├── .github/workflows/
 │   └── deploy.yml            # CI: build + deploy to S3 + invalidate CloudFront
 ├── dist/                     # Built files (generated)
-├── observablehq.config.js    # Observable Framework config (SEO/OG meta, analytics)
+├── eleventy.config.js        # Eleventy config (asset hashing, CSS bundling)
 ├── deploy.ps1                # Manual build + sync + invalidate
 ├── invalidate.ps1            # CloudFront cache invalidation
 └── package.json              # Project configuration
@@ -59,16 +65,15 @@ westbrookdataviz/
 
 ### Prerequisites
 
-- Node.js 18 or later (CI builds on Node 20)
+- Node.js 22 or later (CI builds on Node 24)
 - npm
 
 ### npm scripts
 
 ```bash
 npm install            # Install dependencies
-npm run dev            # Start the dev server (observable preview)
-npm run build          # Build to dist/ (runs copy-static afterward)
-npm run clean          # Clear the Observable build cache
+npm run dev            # Start the dev server with live reload
+npm run build          # Build to dist/
 npm run assets         # Regenerate og-image.png + apple-touch-icon.png (needs sharp)
 npm run deploy         # Manual build + sync to S3 + invalidate CloudFront
 npm run invalidate-cache  # Invalidate the CloudFront cache only
@@ -76,11 +81,10 @@ npm run invalidate-cache  # Invalidate the CloudFront cache only
 
 ## Configuration
 
-All external URLs and site settings are centralized in `src/components/config.js`:
+All external URLs and site settings are centralized in `src/_data/config.js`,
+which every template can read as `config`:
 
 ```javascript
-import { config } from "./config.js";
-
 config.site.description          // Used for SEO / Open Graph meta tags
 config.externalLinks.streamFlow  // Observable notebook URL
 config.externalLinks.pitData     // WestBrook hosted app URL
@@ -89,14 +93,26 @@ config.categories                // Drives the filter buttons (label + order)
 config.analytics.googleAnalyticsId  // Single source for the GA tag
 ```
 
-`observablehq.config.js` imports this config to emit per-page SEO meta,
-Open Graph / Twitter cards, favicon links, and the Google Analytics tag.
+`src/_includes/layout.njk` uses it for the per-page SEO meta, Open Graph /
+Twitter cards, favicon links, and the Google Analytics tag.
+
+### Assets
+
+Reference images, CSS, scripts and downloads with the `asset` filter, using
+their path under `src/`:
+
+```njk
+<img src="{{ "data/events.webp" | asset }}">
+```
+
+It copies the file to `dist/_file/` under a content-hashed name and returns the
+URL. A file that no page references is not published.
 
 ### Adding a New Case
 
 1. Add the image to `src/data/` (use `.webp` for best performance).
 
-2. Add the URL to `src/components/config.js`:
+2. Add the URL to `src/_data/config.js`:
 
 ```javascript
 externalLinks: {
@@ -105,26 +121,17 @@ externalLinks: {
 }
 ```
 
-3. Register the image and case in `src/components/cases.js`:
+3. Add the case to the list in `src/_data/cases.js`:
 
 ```javascript
-// Add image import
-const NEW_IMAGE = FileAttachment("/data/new_image.webp");
-
-// Add to images object
-export const images = {
-  // ... existing images ...
-  newProject: NEW_IMAGE
-};
-
-// Add case to the array in createCases()
 {
   title: "New Project Title",
   category: "dataStory", // or "dataExplorer" or "music"
-  image: images.newProject,
-  imageStyle: "cover", // or "contain"
+  image: "data/new_image.webp",
+  color: "#94acdb", // card background
   description: "Description of the project.",
-  url: externalLinks.newProject
+  url: externalLinks.newProject,
+  updated: "2026-12-09" // optional; the latest date becomes the "Newest" hero card
 }
 ```
 
@@ -144,7 +151,7 @@ changes.
 
 ## Features
 
-- **Responsive Design** - Mobile-first with hamburger menu navigation
+- **Responsive Design** - Works from 360px up
 - **Category Filtering** - Filter projects by Data Stories, Data Explorers, or Music
 - **SEO & Social** - Per-page meta description, Open Graph / Twitter cards, favicon, sitemap, robots.txt
 - **Accessibility** - Skip-to-content link; project cards are real links (keyboard / middle-click / right-click friendly)
@@ -163,9 +170,13 @@ changes.
 The site is deployed to AWS S3 + CloudFront. The S3 bucket also hosts the
 individual apps in their own subdirectories, so deploys of the landing site
 **must never run a root-level `aws s3 sync --delete`** — it would wipe those
-apps. Both deploy paths below scope their `--delete` to the four hashed-asset
-prefixes that only the landing site owns (`_file`, `_import`, `_node`,
-`_observablehq`) and sync root files without `--delete`.
+apps. Both deploy paths below scope their `--delete` to
+hashed-asset prefixes that only the landing site owns, and sync root files
+without `--delete`.
+
+The build only writes `_file`. The scripts also list `_import`, `_node` and
+`_observablehq`, which the earlier Observable Framework build used; they are
+skipped when missing from `dist/`.
 
 ### Automatic (GitHub Actions)
 
@@ -204,12 +215,12 @@ invalidates CloudFront. Run `npm run invalidate-cache` to invalidate only.
 
 ### Cache Control
 
-- Content-hashed assets (`_file`, `_import`, `_node`, `_observablehq`): 1 year, immutable
+- Content-hashed assets (`_file`): 1 year, immutable
 - HTML and root assets (images, robots.txt, sitemap.xml): `max-age=300`, must-revalidate
 
 ## Technologies
 
-- [Observable Framework](https://observablehq.com/framework) (pinned to 1.13.3)
+- [Eleventy](https://www.11ty.dev/) with Nunjucks templates
 - HTML/CSS/JavaScript
 - AWS S3 + CloudFront, deployed via GitHub Actions
 

@@ -6,7 +6,7 @@
 /* Opaque, so cards scrolling underneath cut cleanly against the hairline.
    The border is always present but transparent until stuck, so revealing it
    never shifts the page by a pixel. */
-/* The negative margin cancels #observablehq-center's 32px gutter so the bar
+/* The negative margin cancels .page's 32px gutter so the bar
    reaches both screen edges - without it, cards scrolling under show past its
    ends. Padding puts the content column back exactly where it was. Measured
    constant at 32px from 360px to 1600px; not 100vw, which would overflow by the

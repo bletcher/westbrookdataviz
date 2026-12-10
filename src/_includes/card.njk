@@ -1,0 +1,40 @@
+{#- A project card. `featured` is the wide hero card, which sits outside the grid
+    so the filter buttons never affect it. -#}
+{% macro card(item, featured=false, eager=false) %}
+<a class="case-card{% if featured %} case-card--featured{% endif %}"
+  href="{{ item.url }}"
+  target="_blank"
+  rel="noopener noreferrer"
+  data-category="{{ item.category }}"
+  data-url="{{ item.url }}"
+  data-title="{{ item.title }}"
+  aria-label="{{ item.title }}: {{ item.description }}">
+  <div class="case-card-inner" style="background: {{ item.color or '#fefae0' }};">
+    <div class="case-content">
+      {%- if featured %}
+      {%- set kicker = "Newest" if item.kicker === undefined else item.kicker %}
+      {%- if kicker %}
+      <p class="case-kicker">{{ kicker }}</p>
+      {%- endif %}
+      <h2 class="case-title">{{ item.title }}</h2>
+      {%- else %}
+      <h3 class="case-title">{{ item.title }}</h3>
+      {%- endif %}
+      <p class="case-desc">{{ item.description }}</p>
+    </div>
+    <div class="case-image-wrapper">
+      <img class="case-image"
+        src="{{ item.image | asset }}"
+        alt="{{ item.title }}"
+        loading="{{ 'eager' if eager else 'lazy' }}"
+        decoding="async"
+        {%- if not featured %}
+        style="object-fit: {{ item.imageStyle or 'contain' }};"
+        {%- endif %}>
+      <div class="case-image-placeholder" aria-hidden="true">
+        <span>📊</span>
+      </div>
+    </div>
+  </div>
+</a>
+{% endmacro %}

@@ -2,14 +2,10 @@
 
 .footer-container {
   width: 100%;
-  padding: 2rem;
+  padding: 4rem;
   margin-top: 0;
   box-sizing: border-box;
   background: #faf6f0;
-}
-
-.footer-container hr {
-  display: none;
 }
 
 .footer-content {

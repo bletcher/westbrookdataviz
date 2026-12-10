@@ -1,0 +1,17 @@
+{#- All three links fit at 360px, so there is no hamburger and no drawer.
+    Root-relative, because 404.html is served at whatever URL was missing. -#}
+{%- set links = [
+  { href: "/index.html", page: "/", label: "Home" },
+  { href: "/about.html", page: "/about.html", label: "About" },
+  { href: "/contact.html", page: "/contact.html", label: "Contact" }
+] -%}
+<div class="header-container">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-nav-inner">
+      {%- for link in links %}
+      <a href="{{ link.href }}"{% if link.page == page.url %} class="is-current" aria-current="page"{% endif %}>{{ link.label }}</a>
+      {%- endfor %}
+    </div>
+  </nav>
+</div>
