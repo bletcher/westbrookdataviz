@@ -16,14 +16,17 @@
     "observable": "observable"
   },
   "dependencies": {
-    "@observablehq/framework": "1.13.3"
+    "@observablehq/framework": "1.13.4"
   },
   "devDependencies": {
     "@google-analytics/data": "^6.1.0",
     "rimraf": "^5.0.5",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "overrides": {
+    "esbuild@^0.27.3": "^0.28.2"
   }
 }
