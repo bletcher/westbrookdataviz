@@ -1,7 +1,8 @@
 /* Layout Components - Pudding Style */
 
-/* Skip-to-content link: visually hidden until focused via keyboard */
-.skip-link {
+/* Skip-to-content link: visually hidden until focused via keyboard.
+   a.skip-link, because .skip-link alone loses its colour to a[href] in base.css. */
+a.skip-link {
   position: absolute;
   top: -100px;
   left: 1rem;
