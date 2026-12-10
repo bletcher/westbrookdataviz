@@ -98,24 +98,12 @@
     background: #252525;
   }
 
-  .footer-logo {
-    color: var(--bg);
-  }
-
   .social-links a {
     color: rgba(255, 254, 249, 0.6);
   }
 
-  .social-links a:hover {
-    color: var(--bg);
-  }
-
   .social-links .bluesky-icon path {
     fill: rgba(255, 254, 249, 0.6);
-  }
-
-  .social-links a:hover .bluesky-icon path {
-    fill: var(--bg);
   }
 
   .copyright {

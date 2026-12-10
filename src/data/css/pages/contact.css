@@ -51,3 +51,10 @@
   gap: 2rem;
   justify-content: flex-start;
 }
+
+/* Dark mode: same panel color as the About page, so the items stand out */
+@media (prefers-color-scheme: dark) {
+  .contact-content {
+    background: var(--background-color);
+  }
+}

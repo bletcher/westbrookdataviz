@@ -81,6 +81,8 @@ html {
     --background-color: #1a1a1a;
     --text-muted: #aaa;
     --primary-color: #f5f5f5;
+    --link-color: #b8b2bf;
+    --heading-color: #f5f5f5;
     /* Pale yellow behind light text is unreadable; use the nav blue instead */
     --highlight-bar: rgba(88, 150, 199, 0.45);
     --filter-bg-hover: rgba(255, 255, 255, 0.08);
@@ -96,8 +98,7 @@ html {
     background: #252525;
   }
 
-  .about-content,
-  .contact-content {
+  .about-content {
     background: var(--card-background);
   }
 

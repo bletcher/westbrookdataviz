@@ -228,6 +228,9 @@
 
 /* CTA Section */
 .cta-section {
+  /* Light in both color schemes, so its text stays dark in both. */
+  --link-color: #59545e;
+  --heading-color: #323539;
   padding: 3rem 2rem;
   background: #faf6f0;
   color: var(--bg);
